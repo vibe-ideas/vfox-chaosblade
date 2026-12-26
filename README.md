@@ -1,68 +1,44 @@
-# vfox-chaosblade plugin
+# vfox-chaosblade
 
-ChaosBlade [vfox](https://github.com/version-fox) plugin. Use the vfox to manage multiple [ChaosBlade](https://github.com/chaosblade-io/chaosblade) versions on Linux.
+[中文使用演示](https://vibe-ideas.github.io/vfox-chaosblade/#tour) · [Watch the 36-second walkthrough](https://vibe-ideas.github.io/vfox-chaosblade/en/#tour) · [Choose commands for your system](https://vibe-ideas.github.io/vfox-chaosblade/en/#install)
 
-ChaosBlade is an Alibaba open source chaos engineering toolkit that follows the principles of chaos engineering and chaos experimental models to help enterprises improve the fault tolerance of distributed systems and ensure business continuity during the process of enterprises going to cloud or moving to cloud native systems.
+Install and switch [ChaosBlade](https://github.com/chaosblade-io/chaosblade) versions with [vfox](https://github.com/version-fox/vfox) or [mise](https://mise.jdx.dev/). The examples below select a version for the current project and check the executable with `blade version`.
 
 ## Requirements
 
-- Linux or MacOS System
-- MacOS only support chaosblade 1.8.0 or later version
+- Use Linux or macOS on amd64 or arm64. Check the [upstream release assets](https://github.com/chaosblade-io/chaosblade/releases) for your OS and architecture. The plugin does not support Windows.
+- macOS requires ChaosBlade 1.8.0 or later. These examples use 1.8.0 on macOS. On Linux, you can also use the [1.7.4 examples](https://vibe-ideas.github.io/vfox-chaosblade/en/?platform=linux#install).
 
-## Usage
+## Use vfox
 
-### Install with vfox
+Run these commands from a new project in Bash with vfox 1.1.1.
 
-```shell
-# install plugin
+```bash
+vfox add chaosblade
+vfox install chaosblade@1.8.0
+eval "$(vfox activate bash)"
+vfox use -p chaosblade@1.8.0
+vfox exec chaosblade -- blade version
+```
+
+Use `vfox search chaosblade` to see other releases. To try the plugin directly from the main branch, replace the first command with the following.
+
+```bash
 vfox add --source https://github.com/vibe-ideas/vfox-chaosblade/archive/refs/heads/main.zip chaosblade
-
-# search available chaosblade versions
-vfox search chaosblade
-
-# install a specific chaosblade version
-vfox install chaosblade@1.7.4
-
-# use a specific version
-vfox use chaosblade@1.7.4 -g
-
-# verify installation
-blade version
 ```
 
-### Install with mise
+## Use mise
 
-The vfox-chaosblade plugin can also be used through [mise](https://mise.jdx.dev/), which supports vfox plugins.
-
-```shell
-# install the plugin
+```bash
 mise plugin install chaosblade https://github.com/vibe-ideas/vfox-chaosblade.git
-
-# search available versions
-mise ls-remote chaosblade
-
-# install and activate
-mise use -g chaosblade@1.7.4
-
-# run chaosblade
-blade version
+mise use chaosblade@1.8.0
+mise exec -- blade version
 ```
 
+Use `mise ls-remote chaosblade` to list releases. To set a global default, use `mise use -g chaosblade@1.8.0` or `vfox use -g chaosblade@1.8.0` with your chosen manager.
 
-## Notice
+## Environment
 
-1. ChaosBlade binaries will be installed to the vfox managed directory and automatically added to your PATH when activated.
+When activated, the plugin adds the installation directory to `PATH` and sets `CHAOSBLADE_HOME`. The walkthrough checks the installed CLI without running an experiment.
 
-2. The plugin sets the `CHAOSBLADE_HOME` environment variable to point to the installation directory.
-
-## Known Issues
-
-- Currently only supports Linux systems (Windows and macOS support not implemented yet)
-- Requires arm64 or amd64 architecture
-
-## Acknowledgements
-
-Thanks for these awesome resources that were used during the development of the **vfox-chaosblade**:
-
-- [ChaosBlade](https://github.com/chaosblade-io/chaosblade) - An Easy to Use and Powerful Chaos Engineering Toolkit
-- [version-fox](https://github.com/version-fox/vfox) - A cross-platform and extendable version manager
+See the [site guide](website/README.md) to edit the translations or regenerate the video.
