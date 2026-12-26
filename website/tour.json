@@ -1,0 +1,47 @@
+{
+  "duration": 36,
+  "steps": [
+    {
+      "at": 0,
+      "id": "intro",
+      "title": "ChaosBlade",
+      "commands": [],
+      "output": []
+    },
+    {
+      "at": 4,
+      "id": "add",
+      "title": "vfox add",
+      "commands": ["vfox add chaosblade"],
+      "output": ["Add chaosblade plugin successfully!"]
+    },
+    {
+      "at": 9,
+      "id": "install",
+      "title": "vfox install",
+      "commands": ["vfox install chaosblade@1.8.0"],
+      "output": ["Install chaosblade@1.8.0 success!"]
+    },
+    {
+      "at": 15,
+      "id": "pin",
+      "title": "vfox use -p",
+      "commands": ["eval \"$(vfox activate bash)\"", "vfox use -p chaosblade@1.8.0"],
+      "output": ["Now using chaosblade@1.8.0."]
+    },
+    {
+      "at": 23,
+      "id": "project",
+      "title": "vfox current",
+      "commands": ["vfox current chaosblade"],
+      "output": ["-> 1.8.0"]
+    },
+    {
+      "at": 28,
+      "id": "check",
+      "title": "blade version",
+      "commands": ["vfox exec chaosblade -- blade version"],
+      "output": ["Version:     1.8.0", "Git Tag:     v1.8.0"]
+    }
+  ]
+}
