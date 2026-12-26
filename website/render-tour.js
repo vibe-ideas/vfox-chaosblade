@@ -30,6 +30,8 @@ const source = createHash("sha256").update(readFileSync(join(__dirname, "tour.js
 const canvas = createCanvas(1280, 720);
 const ctx = canvas.getContext("2d");
 const fps = 24;
+// Both WebPs load before playback. Keep the glass texture without encoding every grain.
+const pageImageQuality = 84;
 
 const mono = '"Menlo", "DejaVu Sans Mono", monospace';
 const sans = '"Helvetica Neue", "DejaVu Sans", sans-serif';
@@ -184,7 +186,7 @@ function chapter(art, index, elapsed) {
 async function render() {
   const art = artwork();
   cover(art, 2.4);
-  const poster = canvas.toBuffer("image/webp", 94);
+  const poster = canvas.toBuffer("image/webp", pageImageQuality);
   if (process.argv.includes("--preview")) {
     writeFileSync("cover.webp", poster);
     for (const [i, step] of steps.entries()) {
@@ -226,7 +228,7 @@ async function render() {
   if (status !== 0) throw new Error("FFmpeg failed");
   for (const ext of ["mp4", "webm"]) renameSync(temporary(ext), join(assets, "tour." + ext));
   writeFileSync(join(assets, "tour.webp"), poster);
-  writeFileSync(join(assets, "spectrum.webp"), art.toBuffer("image/webp", 93));
+  writeFileSync(join(assets, "spectrum.webp"), art.toBuffer("image/webp", pageImageQuality));
 }
 
 render().catch(error => { console.error(error); process.exitCode = 1; });
