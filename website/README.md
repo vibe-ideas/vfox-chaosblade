@@ -14,6 +14,8 @@ python3 website/build.py
 npx --yes http-server@14.1.1 _site -a 127.0.0.1 -p 8080 -c-1
 ```
 
+After building, run `python3 website/check_cover.py` to check the play button on both routes in headless Chrome. Set `CHROME_BIN` to the Chrome executable if it is not named `google-chrome`. The check reads computed colors from a temporary copy of the site. It uses the [WCAG contrast formula](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) with minimum ratios of 4.5 for the label and time, and 3 for the play icon.
+
 Open [Chinese](http://127.0.0.1:8080/) and [English](http://127.0.0.1:8080/en/). The build reads the plugin and minimum runtime versions from `metadata.lua`. Use `--base-url` to preview another deployment URL.
 
 ## Keep commands, captions and art in sync
