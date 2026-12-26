@@ -2,11 +2,11 @@
 
 [简体中文](https://vibe-ideas.github.io/vfox-chaosblade/#tour) · [English](https://vibe-ideas.github.io/vfox-chaosblade/en/#tour)
 
-The 36-second silent walkthrough installs ChaosBlade 1.8.0 in a fresh macOS project using Bash and vfox 1.1.1. It ends with `blade version`. The Linux example uses 1.7.4. Test each manager in a separate project and compare the exact output label for each release. Keep the walkthrough limited to installation and version queries.
+The 36-second walkthrough installs ChaosBlade 1.8.0 in a fresh macOS project using Bash and vfox 1.1.1. It ends with `blade version`. The Linux example uses 1.7.4. Test each manager in a separate project and compare the exact output label for each release. Keep the walkthrough limited to installation and version queries.
 
 ## Preview both routes
 
-Run these commands from the repository root. Use Python 3.10+, Node.js 24 with npm, FFmpeg with libx264, libvpx-vp9 and `cues_to_front` support, and DejaVu Sans and DejaVu Sans Mono (Helvetica Neue and Menlo on macOS). On Ubuntu 24.04, install `ffmpeg` and `fonts-dejavu-core`. The local preview server supports byte ranges for seeking.
+Run these commands from the repository root. Use Python 3.10+, Node.js 24 with npm, ffprobe, FFmpeg with libx264, libvpx-vp9, AAC, libopus and `cues_to_front` support, and DejaVu Sans and DejaVu Sans Mono (Helvetica Neue and Menlo on macOS). On Ubuntu 24.04, install `ffmpeg` and `fonts-dejavu-core`. The local preview server supports byte ranges for seeking.
 
 ```sh
 npm ci --prefix website --ignore-scripts --no-audit --no-fund
@@ -29,7 +29,7 @@ Open [Chinese](http://127.0.0.1:8080/) and [English](http://127.0.0.1:8080/en/).
 - For new commands, version changes or timing edits, run the example in a clean project, then update `tour.json`. Each chapter starts at a whole second. The builder checks the timeline digest embedded in both videos.
 - The amber disc and vertical glass ribs echo the three cuts in the site icon. Keep moving highlights away from terminal text. The icon and illustration were drawn for this guide.
 
-Commit the sources and any npm dependency changes, including the lockfile. Pages renders `tour.mp4`, `tour.webm`, `tour.webp` and `spectrum.webp` under `website/assets/` before the tests. Git ignores these files. Rerun `node website/render-tour.js` after changing the timeline or artwork. Once the media exists, caption-only edits need just the Python build. H.264 and VP9 share the same 1280 × 720 frames at 24 fps.
+Commit the sources and any npm dependency changes, including the lockfile. Pages renders `tour.mp4`, `tour.webm`, `tour.webp` and `spectrum.webp` under `website/assets/` before the tests. Git ignores these files. Rerun `node website/render-tour.js` after changing the timeline, music or artwork. Once the media exists, caption-only edits need just the Python build. H.264 and VP9 share the same 1280 × 720 frames at 24 fps.
 
 ## Before publishing
 
@@ -39,3 +39,11 @@ Commit the sources and any npm dependency changes, including the lockfile. Pages
 4. Block `site.js` and verify that native controls, both examples, the command transcript and the download remain usable. Block both video sources with scripts enabled and check that the transcript opens.
 
 Pages tests and builds pull requests and deploys main. Keep the site and videos out of the plugin release ZIP. Run the packaging command from [publish.yaml](../.github/workflows/publish.yaml) in a clean checkout and inspect the entries with `unzip -Z1`.
+
+## Optional background music
+
+The ChaosBlade demo starts paused and muted. Toggle **Music** or **音乐** to hear the instrumental track. The switch follows the native volume controls. Both downloads include the music. The captions and transcript cover every step with the sound off.
+
+Edit the two-bar theme and chord voicings in `website/music.js`. The renderer fits the score to `tour.json`, cues the chapter changes and fades out before the last frame. Run `node website/render-tour.js` again after an edit. The local build needs no music service or audio download. Keep generated media out of Git.
+
+Before publishing, check that the music stays on across a chapter jump and that muting the player updates the switch. The tests check for stereo AAC in MP4, stereo Opus in WebM and audible music in every chapter.
