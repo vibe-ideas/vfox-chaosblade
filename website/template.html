@@ -1,0 +1,202 @@
+<!--
+  ~ Copyright 2026 vfox-chaosblade contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~   http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+-->
+
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page_title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#101214">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="zh-CN" href="{{site_url}}/">
+  <link rel="alternate" hreflang="en" href="{{site_url}}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{site_url}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{page_title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{site_url}}/assets/tour.webp">
+  <meta property="og:image:alt" content="{{tour_title}}">
+  <link rel="icon" href="{{asset_prefix}}assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{asset_prefix}}assets/site.css">
+  <script src="{{asset_prefix}}assets/site.js" defer></script>
+</head>
+<body data-copy="{{copy_data}}">
+<a class="skip-link" href="#main">{{jump}}</a>
+<header class="mast shell">
+  <a class="brand" href="./"><img src="{{asset_prefix}}assets/logo.svg" alt="" width="35" height="32">vfox-chaosblade</a>
+  <nav aria-label="{{nav_guide}}">
+    <a href="#install">{{nav_install}}</a>
+    <a href="#tour">{{nav_tour}}</a>
+    <a href="#faq">{{nav_faq}}</a>
+  </nav>
+  <div class="actions">
+    <a data-language href="{{language_href}}" lang="{{language_lang}}" aria-label="{{language_label}}">{{language_name}}</a>
+    <a href="{{repo_url}}">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="stage shell" aria-labelledby="hero-heading">
+    <div class="lead">
+      <a href="{{repo_url}}/releases" class="release">vfox-chaosblade / v{{version}} <span aria-hidden="true">↗</span></a>
+      <h1 id="hero-heading">Chaos<span>Blade</span></h1>
+      <p class="tagline">{{tagline}}</p>
+      <p class="intro">{{intro}}</p>
+      <div class="launch">
+        <a class="primary" href="#install">{{hero_cta}} <span aria-hidden="true">↓</span></a>
+        <a href="#tour" class="watch"><span class="triangle" aria-hidden="true"></span>{{nav_tour}} <small>{{tour_duration}}</small></a>
+      </div>
+    </div>
+    <div class="lens" aria-hidden="true">
+      <img src="{{asset_prefix}}assets/spectrum.webp" width="960" height="960" alt="" fetchpriority="high">
+      <div class="sweep"></div>
+    </div>
+  </section>
+  <section class="board shell" id="install" aria-labelledby="install-heading">
+    <div>
+      <p class="index">{{install_index}}</p>
+      <h2 id="install-heading">{{install_title}}</h2>
+      <p>{{prerequisites}}</p>
+      <div class="sources">
+        <a href="{{quick_start}}">vfox ↗</a><a href="https://mise.jdx.dev/getting-started.html">mise ↗</a>
+      </div>
+      <p class="hint">{{install_hint}}</p>
+      <div class="platforms" data-picker="platform" role="group" aria-label="{{select_system}}" hidden>
+            <button type="button" value="mac">macOS <span>1.8.0</span></button>
+            <button type="button" value="linux">Linux <span>1.7.4</span></button>
+          </div>
+    </div>
+    <div class="console">
+      <div class="manager-tabs" aria-label="{{manager_label}}">
+        <button type="button" id="tab-vfox" data-tab="vfox" aria-controls="panel-vfox">vfox</button>
+        <button type="button" id="tab-mise" data-tab="mise" aria-controls="panel-mise">mise</button>
+      </div>
+      <section id="panel-vfox" data-panel="vfox" aria-labelledby="tab-vfox">
+            <h3 class="manager-name">vfox</h3>
+            <div class="recipe" data-choice="platform" data-value="mac">
+              <h4>macOS · 1.8.0</h4>
+              <div class="command-block">
+              <div class="command-title"><span>{{install_commands}}</span><button type="button" class="copy-button" aria-label="{{copy_label}}">{{copy}}</button></div>
+              <pre><code>{{vfox_mac}}</code></pre>
+            </div>
+            </div>
+            <div class="recipe" data-choice="platform" data-value="linux">
+              <h4>Linux · 1.7.4</h4>
+              <div class="command-block">
+              <div class="command-title"><span>{{install_commands}}</span><button type="button" class="copy-button" aria-label="{{copy_label}}">{{copy}}</button></div>
+              <pre><code>{{vfox_linux}}</code></pre>
+            </div>
+            </div>
+          </section>
+      <section id="panel-mise" data-panel="mise" aria-labelledby="tab-mise">
+            <h3 class="manager-name">mise</h3>
+            <div class="recipe" data-choice="platform" data-value="mac">
+              <h4>macOS · 1.8.0</h4>
+              <div class="command-block">
+              <div class="command-title"><span>{{install_commands}}</span><button type="button" class="copy-button" aria-label="{{copy_label}}">{{copy}}</button></div>
+              <pre><code>{{mise_mac}}</code></pre>
+            </div>
+            </div>
+            <div class="recipe" data-choice="platform" data-value="linux">
+              <h4>Linux · 1.7.4</h4>
+              <div class="command-block">
+              <div class="command-title"><span>{{install_commands}}</span><button type="button" class="copy-button" aria-label="{{copy_label}}">{{copy}}</button></div>
+              <pre><code>{{mise_linux}}</code></pre>
+            </div>
+            </div>
+          </section>
+      <div class="result">
+        <span>{{expected}}</span>
+        <samp data-choice="platform" data-value="mac">Version: 1.8.0</samp>
+        <samp data-choice="platform" data-value="linux">version: 1.7.4</samp>
+      </div>
+    </div>
+  </section>
+  <section class="screening" id="tour" aria-labelledby="tour-heading">
+    <div class="shell show">
+      <div>
+        <p class="index">{{tour_index_label}}</p>
+        <h2 id="tour-heading">{{tour_heading}}</h2>
+        <p>{{tour_detail}}</p>
+        <p class="hint">{{demo_note}}</p>
+      </div>
+    <figure class="tour" data-duration="{{tour_seconds}}">
+      <div class="player">
+        <video controls playsinline preload="none" width="1280" height="720" aria-label="{{tour_title}}"
+               poster="{{asset_prefix}}assets/tour.webp">
+          <source src="{{asset_prefix}}assets/tour.mp4" type='video/mp4; codecs="avc1.64001f"'>
+          <source src="{{asset_prefix}}assets/tour.webm" type='video/webm; codecs="vp9"'>
+          <track kind="captions" label="{{track_name}}" srclang="{{lang}}" src="{{asset_prefix}}assets/tour-{{locale}}.vtt" default>
+          <track kind="captions" label="{{language_name}}" srclang="{{language_lang}}" src="{{asset_prefix}}assets/tour-{{other_locale}}.vtt">
+          {{tour_fallback}}
+        </video>
+        <button type="button" class="play" hidden aria-label="{{nav_tour}} {{tour_duration}} · {{play_label}}">
+          <span class="play-label">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 2 18 10 4 18Z" fill="currentColor"/></svg>
+            {{nav_tour}} <small>{{tour_duration}}</small>
+          </span>
+        </button>
+      </div>
+      <figcaption>
+        <div class="timeline" hidden>
+          <button type="button" data-prev aria-label="{{prev_chapter}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14m11-13-9 6 9 6Z"/></svg></button>
+          <span class="chapter"><span class="count"></span> <b></b></span>
+          <button type="button" data-next aria-label="{{next_chapter}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 5v14M6 6l9 6-9 6Z"/></svg></button>
+          <button type="button" data-share data-done="{{link_copied}}" aria-label="{{share_chapter}}" title="{{share_chapter}}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4.5-2 2.8-2.8a4.6 4.6 0 0 1 6.5 6.5L17 13.5m-3.5 3.5-2.8 2.8a4.6 4.6 0 0 1-6.5-6.5L7 10.5"/></svg>
+          </button>
+        </div>
+        <p class="media-error" role="status" hidden>{{tour_fallback}}</p>
+        <details class="transcript" data-seek-label="{{seek_label}}">
+          <summary>{{transcript_label}}</summary>
+          <div class="resources">
+            <a href="{{asset_prefix}}assets/tour-{{locale}}.vtt" download="vfox-chaosblade-{{locale}}.vtt">{{track_name}} · VTT <span aria-hidden="true">↓</span></a>
+            <a href="{{asset_prefix}}assets/tour-{{other_locale}}.vtt" lang="{{language_lang}}" download="vfox-chaosblade-{{other_locale}}.vtt">{{language_name}} · VTT <span aria-hidden="true">↓</span></a>
+            <a href="{{asset_prefix}}assets/tour.webm" download="vfox-chaosblade.webm">WebM <span aria-hidden="true">↓</span></a>
+          </div>
+          <ol><!-- transcript --></ol>
+        </details>
+        <a class="download" href="{{asset_prefix}}assets/tour.mp4" download="vfox-chaosblade.mp4">{{download_label}} <span aria-hidden="true">↓</span></a>
+        <output class="notice" hidden></output>
+      </figcaption>
+    </figure>
+    </div>
+  </section>
+  <section class="reference shell" id="faq" aria-labelledby="faq-heading">
+    <div>
+      <p class="index">{{faq_index}}</p>
+      <h2 id="faq-heading">{{nav_faq}}</h2>
+      <a href="{{repo_url}}/issues">{{issues}} ↗</a>
+    </div>
+    <div class="questions">
+      <details><summary>{{faq1_question}}</summary><p>{{faq1_answer}}</p></details>
+      <details><summary>{{faq2_question}}</summary><p>{{faq2_answer}}</p></details>
+      <details><summary>{{faq3_question}}</summary><p>{{faq3_answer}}</p></details>
+      <details><summary>{{faq4_question}}</summary><p>{{faq4_answer}}</p></details>
+    </div>
+  </section>
+</main>
+<footer class="shell">
+  <span>vfox-chaosblade / v{{version}}</span>
+  <a href="{{repo_url}}/releases">{{hero_release}} ↗</a>
+  <a href="https://github.com/chaosblade-io/chaosblade">ChaosBlade ↗</a>
+  <a href="{{repo_url}}/blob/main/LICENSE">Apache 2.0</a>
+</footer>
+<div id="copy-status" class="sr-only" role="status"></div>
+</body>
+</html>

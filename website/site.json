@@ -1,0 +1,8 @@
+{
+  "site_url": "https://vibe-ideas.github.io/vfox-chaosblade",
+  "repo_url": "https://github.com/vibe-ideas/vfox-chaosblade",
+  "vfox_mac": "vfox add chaosblade\nvfox install chaosblade@1.8.0\neval \"$(vfox activate bash)\"\nvfox use -p chaosblade@1.8.0\nvfox exec chaosblade -- blade version",
+  "mise_mac": "mise plugin install chaosblade \\\n  https://github.com/vibe-ideas/vfox-chaosblade.git\nmise use chaosblade@1.8.0\nmise exec -- blade version",
+  "vfox_linux": "vfox add chaosblade\nvfox install chaosblade@1.7.4\neval \"$(vfox activate bash)\"\nvfox use -p chaosblade@1.7.4\nvfox exec chaosblade -- blade version",
+  "mise_linux": "mise plugin install chaosblade \\\n  https://github.com/vibe-ideas/vfox-chaosblade.git\nmise use chaosblade@1.7.4\nmise exec -- blade version"
+}

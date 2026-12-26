@@ -1,1 +1,6 @@
 .idea
+_site/
+.tour-tools/
+website/tour.partial.mp4
+website/tour.partial.webm
+__pycache__/

@@ -56,12 +56,8 @@ jobs:
         with:
           name: manifest
       - name: Compress build files
-        uses: thedoctor0/zip-release@0.7.6
-        with:
-          type: "zip"
-          directory: "./"
-          filename: "${{ env.REPO_NAME }}-${{ env.VERSION }}.zip"
-          exclusions: "*.git* manifest.json"
+        # Let zip match nested paths by quoting the exclusion patterns.
+        run: zip -r "${REPO_NAME}-${VERSION}.zip" . -x '*.git*' 'manifest.json' 'website/*'
       - name: Publish release
         uses: svenstaro/upload-release-action@v2
         with:
