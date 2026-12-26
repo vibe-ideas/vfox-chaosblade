@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Check the actual cover colors after Chrome resolves the cascade on both routes."""
+"""Check both covers and the transition from the static poster to native playback."""
 
 import os
 import shutil
@@ -26,6 +26,18 @@ from threading import Thread
 SITE = Path(__file__).resolve().parents[1] / "_site"
 PROBE = """
 <script>
+// The site script is deferred. Measure the unenhanced poster before that script runs.
+const player = document.querySelector(".player");
+const movie = player.querySelector("video");
+function measureNarrowPlayer() {
+  player.style.boxSizing = "content-box";
+  player.style.width = "320px";
+  const {width, height} = movie.getBoundingClientRect();
+  player.style.removeProperty("width");
+  player.style.removeProperty("box-sizing");
+  return {width, height, controls: movie.controls};
+}
+const initial = measureNarrowPlayer();
 document.addEventListener("DOMContentLoaded", () => {
   try {
     const label = document.querySelector(".play-label");
@@ -54,6 +66,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const ratio = (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05);
       if (ratio < minimum) throw Error(name + " contrast " + ratio.toFixed(2));
     }
+    // A 320 px poster should stay at 16:9 both before and after enhancement.
+    const ready = measureNarrowPlayer();
+    for (const state of [initial, ready]) {
+      if (state.width !== 320 || Math.abs(state.height - 180) > 1)
+        throw Error("poster dimensions: " + state.width + " × " + state.height);
+    }
+    if (!initial.controls || ready.controls) throw Error("unexpected poster controls");
+    label.closest("button").click();
+    const active = measureNarrowPlayer();
+    if (!active.controls || active.width !== 320 || active.height < 244)
+      throw Error("no space for native controls below the video");
     document.title = "cover passed";
   } catch (error) {
     document.title = error.message;
@@ -91,7 +114,9 @@ def check():
         for route in routes:
             page = site / route
             source = page.read_text(encoding="utf-8")
-            page.write_text(source.replace("</body>", PROBE + "</body>"), encoding="utf-8")
+            page.write_text(
+                source.replace("</body>", PROBE + "</body>"), encoding="utf-8"
+            )
 
         handler = partial(SimpleHTTPRequestHandler, directory=site)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
