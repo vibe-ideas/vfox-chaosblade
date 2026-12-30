@@ -38,7 +38,7 @@ Commit the sources and any npm dependency changes, including the lockfile. Pages
 3. At 568 × 320 and 844 × 390, open each language at `#tour`. Tap Play, then jump to 00:15 to pin the project version. After each tap, check that the full picture, captions and seek bar fit without scrolling by hand.
 4. Block `site.js` and verify that native controls, both examples, the command transcript and the download remain usable. Block both video sources with scripts enabled and check that the transcript opens.
 
-Pages tests and builds pull requests and deploys main. Keep the site and videos out of the plugin release ZIP. Run the packaging command from [publish.yaml](../.github/workflows/publish.yaml) in a clean checkout and inspect the entries with `unzip -Z1`.
+Pages tests and builds pull requests and deploys main. Keep the site and videos out of the plugin release ZIP. Run the [release tool's local check](https://github.com/version-fox/plugin-manifest-action) at the revision pinned in [publish.yaml](../.github/workflows/publish.yaml) and inspect the ZIP entries with `unzip -Z1`. Release tags must be `vX.Y.Z` and match `PLUGIN.version`.
 
 ## Optional background music
 

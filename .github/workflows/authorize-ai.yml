@@ -1,0 +1,37 @@
+name: Authorize AI request
+
+on:
+  workflow_call:
+    outputs:
+      allowed:
+        value: ${{ jobs.authorize.outputs.allowed }}
+      head:
+        value: ${{ jobs.authorize.outputs.head }}
+
+permissions:
+  pull-requests: read
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.access.outputs.allowed }}
+      head: ${{ steps.access.outputs.head }}
+    steps:
+      - id: access
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || (github.event.issue.pull_request && github.event.issue.number) }}
+        run: |
+          set -euo pipefail
+          access=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+          [[ "$access" == write || "$access" == admin ]] || exit 0
+          head=$GITHUB_SHA
+          if [[ -n "$PR" ]]; then
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+            [[ $(jq -r .head.repo.full_name <<< "$pr") == "$GITHUB_REPOSITORY" ]] || exit 0
+            head=$(jq -r .head.sha <<< "$pr")
+          fi
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo 'allowed=true' >> "$GITHUB_OUTPUT"

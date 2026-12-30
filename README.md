@@ -9,6 +9,12 @@ Install and switch [ChaosBlade](https://github.com/chaosblade-io/chaosblade) ver
 - Use Linux or macOS on amd64 or arm64. Check the [upstream release assets](https://github.com/chaosblade-io/chaosblade/releases) for your OS and architecture. The plugin does not support Windows.
 - macOS requires ChaosBlade 1.8.0 or later. These examples use 1.8.0 on macOS. On Linux, you can also use the [1.7.4 examples](https://vibe-ideas.github.io/vfox-chaosblade/en/?platform=linux#install).
 
+## Download verification
+
+Use a stable `MAJOR.MINOR.PATCH` version. The plugin supplies vfox with a SHA-256 for the exact OS and architecture. From 1.7.5 onward, it reads the release's `checksums.txt` directly from GitHub without a token. Installation stops if the file cannot be read or the archive's checksum is missing, malformed, or duplicated.
+
+Older Linux releases such as 1.7.4 have neither published checksums nor GitHub asset digests. The [plugin's initial pins](lib/pinned_checksums.lua) were computed from the HTTPS downloads after matching each filename and byte count to the official release metadata. These are not upstream signatures. Unlisted legacy archives are not installed.
+
 ## Use vfox
 
 Run these commands from a new project in Bash with vfox 1.1.1.

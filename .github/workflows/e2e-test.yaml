@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   e2e_tests:
     strategy:
@@ -14,25 +17,25 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          go-version: '^1.24.2' # The Go version to download (if necessary) and use.
+          persist-credentials: false
 
-      - name: build & install vfox (Unix-like)
-        if: runner.os != 'Windows'
-        run: |
-          git clone https://github.com/version-fox/vfox.git
-          cd vfox
-          go build -o vfox
-          chmod +x vfox
-          cp vfox /usr/local/bin
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.1'
+          cache: false
+
+      - name: Install vfox from the checksummed Go module
+        run: go install github.com/version-fox/vfox@v1.1.1
+
+      - name: Test the release list and archive checksums
+        run: vfox plugin test .
 
       - name: add vfox-chaosblade plugin
-        if: runner.os != 'Windows'
         run: |
-          vfox add --source https://github.com/${{ github.repository_owner }}/vfox-chaosblade/archive/${GITHUB_REF}.zip chaosblade
+          git archive --format=zip --output="$RUNNER_TEMP/chaosblade.zip" HEAD metadata.lua hooks lib
+          vfox add --source "$RUNNER_TEMP/chaosblade.zip" chaosblade
 
       - name: install chaosblade by vfox-chaosblade plugin (Linux)
         if: runner.os == 'Linux'
@@ -70,18 +73,17 @@ jobs:
             echo "chaosblade version 1.8.0 installed successfully"
           fi
 
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          install: false
+          cache: false
+      - run: mise plugins link chaosblade "$GITHUB_WORKSPACE"
+
       - name: install chaosblade by vfox-chaosblade plugin via mise (Linux)
         if: runner.os == 'Linux'
-        env:
-          PLUGIN_REF: ${{ github.head_ref || github.sha }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sS https://mise.run > /tmp/mise-install.sh
-          sh /tmp/mise-install.sh
-          export PATH="$HOME/.local/bin:$PATH"
-          $HOME/.local/bin/mise plugins install --force chaosblade "https://github.com/${{ github.repository }}.git#${PLUGIN_REF}"
-          $HOME/.local/bin/mise use -g "chaosblade@1.7.4"
-          status=$($HOME/.local/bin/mise exec -- blade version | grep 1.7.4)
+          mise use -g "chaosblade@1.7.4"
+          status=$(mise exec -- blade version | grep 1.7.4)
           if [ -z "$status" ]; then
             echo "chaosblade version via mise is not 1.7.4"
             exit 1
@@ -91,20 +93,12 @@ jobs:
 
       - name: install chaosblade by vfox-chaosblade plugin via mise (macOS)
         if: runner.os == 'MacOS'
-        env:
-          PLUGIN_REF: ${{ github.head_ref || github.sha }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sS https://mise.run > /tmp/mise-install.sh
-          sh /tmp/mise-install.sh
-          export PATH="$HOME/.local/bin:$PATH"
-          $HOME/.local/bin/mise plugins install --force chaosblade "https://github.com/${{ github.repository }}.git#${PLUGIN_REF}"
-          $HOME/.local/bin/mise use -g "chaosblade@1.8.0"
-          status=$($HOME/.local/bin/mise exec -- blade version | grep 1.8.0)
+          mise use -g "chaosblade@1.8.0"
+          status=$(mise exec -- blade version | grep 1.8.0)
           if [ -z "$status" ]; then
             echo "chaosblade version via mise is not 1.8.0"
             exit 1
           else
             echo "chaosblade version 1.8.0 installed successfully via mise"
           fi
-
