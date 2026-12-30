@@ -39,11 +39,22 @@ jobs:
 
       - name: install chaosblade by vfox-chaosblade plugin (Linux)
         if: runner.os == 'Linux'
+        env:
+          NO_COLOR: '1'
         run: |
           vfox install chaosblade@1.7.4
           eval "$(vfox activate bash)"
-          vfox use -g chaosblade@1.7.4
-          eval "$(vfox activate bash)"
+          for version in 1 1.7 1.7.4; do
+            vfox use -g "chaosblade@$version"
+            eval "$(vfox activate bash)"
+            vfox current | grep -Fx 'chaosblade -> 1.7.4'
+          done
+          if missing=$(vfox use -g chaosblade@9.9.9 2>&1); then
+            echo 'Unexpectedly selected an uninstalled ChaosBlade version'
+            exit 1
+          fi
+          echo "$missing"
+          [[ "$missing" == *'chaosblade@9.9.9 is not installed'* && "$missing" != *'stack traceback'* ]]
           echo "===============PATH==============="
           echo $PATH
           echo "===============PATH==============="
@@ -60,7 +71,7 @@ jobs:
         run: |
           vfox install chaosblade@1.8.0
           eval "$(vfox activate bash)"
-          vfox use -g chaosblade@1.8.0
+          vfox use -g chaosblade@1.8
           eval "$(vfox activate bash)"
           echo "===============PATH==============="
           echo $PATH
